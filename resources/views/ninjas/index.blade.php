@@ -1,24 +1,17 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ninja Network | Home</title>
-</head>
-<body>
+<x-layout>
     <h2>Currently available Ninjas</h2>
-    <p>{{ $greeting }}</p>
+
+    @if ($greeting == "hello")
+        <p>Hi from inside the if statement</p>
+    @endif
 
     <ul>
-        <li>
-            <a href="/ninjas/{{ $ninjas[0]["id"] }}">
-                {{ $ninjas[0]["name"] }}
-            </a>
-        </li>
-        <li>
-            <a href="/ninjas/{{ $ninjas[1]["id"] }}">
-                {{ $ninjas[1]["name"] }}
-            </a>
-        </li>
+        @foreach($ninjas as $ninja)
+            <li>
+                <x-card href="/ninjas/{{ $ninja['id'] }}" :highlight="$ninja['skill'] > 70">
+                    <h3>{{ $ninja["name"] }}</h3>
+                </x-card>
+            </li>
+        @endforeach
     </ul>
-</body>
-</html>
+</x-layout>
