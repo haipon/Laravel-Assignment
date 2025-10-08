@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\NinjaController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,3 +13,15 @@ Route::get('/ninjas/create', [NinjaController::class, 'create'])->name('ninjas.c
 Route::get('/ninjas/{ninja}', [NinjaController::class, 'show'])->name('ninjas.show');
 Route::post('/ninjas', [NinjaController::class, 'store'])->name('ninjas.store');
 Route::delete('/ninjas/{ninja}', [NinjaController::class, 'destroy'])->name('ninjas.destroy');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
